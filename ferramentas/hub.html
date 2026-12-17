@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ferramentas montadas</title>
+<style>html,body,*{overscroll-behavior:none}body{margin:0;background:#0f172a;color:#e6edf8;font:15px system-ui,sans-serif}header{padding:10px 14px;background:#16213a;position:sticky;top:0}h1{font-size:17px;margin:0}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;padding:10px}.c{background:#16213a;border:1px solid #2b3a5c;border-radius:12px;padding:12px;cursor:pointer}.c b{display:block}.c small{color:#9fb0cc}#tela{display:none}#tela.on{display:block}.bar{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px;background:#16213a}button,label.b{background:#1e2b48;color:#fff;border:1px solid #2b3a5c;border-radius:8px;padding:7px 11px;font:inherit;cursor:pointer}iframe{width:100%;height:78vh;border:0;background:#fff}pre{white-space:pre-wrap;background:#0b0f18;margin:8px 10px;padding:8px;border-radius:8px;max-height:30vh;overflow:auto}</style></head><body>
+<header><h1>🧩 Ferramentas montadas (33)</h1></header>
+<div class="g" id="g"></div>
+<div id="tela"><div class="bar"><button id="volta">⬅ Voltar</button><b id="nome" style="align-self:center"></b><label class="b" id="lb-abrir" hidden>📂 Entregar um arquivo<input type="file" id="arq" hidden></label><button id="rel" hidden>📌 Pegar o relatório</button></div><pre id="saida" hidden></pre><iframe id="f" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-downloads allow-same-origin"></iframe></div>
+<script src="index1-2.js"></script>
+<script src="multiprojetos-pwa-2026-07-24-3.js"></script>
+<script src="multiprojetos-pwa-2026-07-24-4.js"></script>
+<script src="multiprojetos-pwa-2026-07-24-5-2.js"></script>
+<script src="multiprojetos-pwa-2026-07-24-5.js"></script>
+<script src="painel-maikon-2026-07-24-1-2.js"></script>
+<script src="pwa3.js"></script>
+<script src="painel-maikon-2026-07-24-2.js"></script>
+<script src="painel-maikon-2026-07-24-2-1.js"></script>
+<script src="painel-maikon-2026-07-24-3.js"></script>
+<script src="chat3.js"></script>
+<script src="multiprojetos-pwa-2026-07-24.js"></script>
+<script src="multiprojetos-pwa-2026-07-24-1.js"></script>
+<script src="chat1.js"></script>
+<script src="chat2.js"></script>
+<script src="chat3.js"></script>
+<script src="cirurgiao.js"></script>
+<script src="cirurgiao.js"></script>
+<script src="index1-2.js"></script>
+<script src="multiprojetos-pwa-2026-07-24-3.js"></script>
+<script src="multiprojetos-pwa-2026-07-24-4.js"></script>
+<script src="multiprojetos-pwa-2026-07-24-5-2.js"></script>
+<script src="multiprojetos-pwa-2026-07-24-5.js"></script>
+<script src="organizador.js"></script>
+<script src="painel-maikon-2026-07-24-1-2.js"></script>
+<script src="painel-maikon-2026-07-24-2.js"></script>
+<script src="plano.js"></script>
+<script src="pwa3.js"></script>
+<script src="index1-2.js"></script>
+<script src="montador5.js"></script>
+<script src="montador.js"></script>
+<script src="organizador1.js"></script>
+<script src="sk5.js"></script>
+<script>
+var L=window.CB_FERRAMENTAS||[],atual=null;
+var g=document.getElementById("g");
+g.innerHTML=L.map(function(t,i){return '<div class="c" data-i="'+i+'"><b>'+t.icone+" "+t.nome+"</b><small>"+(t.desc||"")+"</small></div>"}).join("")||"<p>Nenhuma ferramenta.</p>";
+function semChiclete(h){var t="<style>html,body,*{overscroll-behavior:none}</style>",m=/<head[^>]*>/i.exec(h);return m?h.slice(0,m.index+m[0].length)+t+h.slice(m.index+m[0].length):t+h}
+g.onclick=function(e){var c=e.target.closest("[data-i]");if(!c)return;atual=L[+c.dataset.i];document.getElementById("nome").textContent=atual.icone+" "+atual.nome;document.getElementById("f").srcdoc=semChiclete(atual.html);document.getElementById("lb-abrir").hidden=!atual.alimenta;document.getElementById("rel").hidden=!atual.temRelatorio;document.getElementById("saida").hidden=true;g.style.display="none";document.getElementById("tela").className="on"};
+document.getElementById("volta").onclick=function(){document.getElementById("tela").className="";g.style.display="";document.getElementById("f").srcdoc=""};
+document.getElementById("arq").onchange=function(e){var f=e.target.files[0];if(!f)return;var w=document.getElementById("f").contentWindow;try{w.__hub.abrir(f)}catch(er){alert("Esta ferramenta não aceitou o arquivo: "+er.message)}};
+document.getElementById("rel").onclick=function(){var w=document.getElementById("f").contentWindow,s=document.getElementById("saida");try{s.textContent=w.__hub.relatorio()||"(vazio)"}catch(er){s.textContent="Não consegui pegar o relatório: "+er.message}s.hidden=false};
+</script>
+</body></html>
